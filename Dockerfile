@@ -18,15 +18,8 @@ RUN \
     # Clean up the package list cache to keep the image size small.
     && rm --recursive --force /var/lib/apt/lists/*
 
-# Restore config-file precedence for the renderer.
-# ManimCE declares '--renderer' with default="cairo", while every comparable flag
-# (--force_window, --write_to_movie, --preview, ...) uses default=None so that an unpassed
-# flag defers to manim.cfg. Because this one default is concrete, digest_args() overwrites
-# the config value on every single invocation and 'renderer = opengl' in manim.cfg is
-# silently ignored. Flipping the default back to None makes manim.cfg authoritative;
-# an explicit --renderer on the command line still wins. The assert fails the build loudly if
-# a base-image bump moves the target, rather than quietly dropping us back onto the Cairo renderer.
-RUN python -c 'import manim.cli.render.render_options as o; p = o.__file__; s = open(p).read(); old = "default=\"cairo\","; assert s.count(old) == 1, p; open(p, "w").write(s.replace(old, "default=None,"))'
+# Upgrade pip and Manim to the latest release (the base image may lag behind).
+RUN python -m pip install --no-cache-dir --upgrade pip manim
 
 RUN set -eux; \
     # Provide generic symlinks so Python (ModernGL) can find the GL/EGL/GLX runtimes.
