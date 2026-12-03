@@ -49,7 +49,7 @@ class IllPosed(Scene):
         )
         
         PERT_X     = -3
-        PERT_COLOR = "#F0D000"
+        PERT_COLOR = "#0BC5F4"
         pert = OpenGLArrow(
             [PERT_X, line1_ref.get_y(), 0],
             [PERT_X, line1    .get_y(), 0],
@@ -95,7 +95,7 @@ class IllPosed(Scene):
 
         error_label.add_updater(place_error_label)
         
-        self.play( GrowArrow(error), Write(error_label) )
+        self.play( GrowArrow(error), FadeIn(error_label) )
         
         error.add_updater(
             lambda mob: mob.put_start_and_end_on(
@@ -105,4 +105,7 @@ class IllPosed(Scene):
         )
         
         self.play( Rotate(line2, 0.37 * PI, about_point = ORIGIN), run_time = 1.5 )
+        self.wait(1)
+        
+        self.play( Rotate(line2, 0.08 * PI, about_point = ORIGIN), run_time = 1.5 )
         self.wait(1)
